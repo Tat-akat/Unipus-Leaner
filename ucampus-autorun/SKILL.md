@@ -146,5 +146,6 @@ ucampus-autorun/
 ├── scripts/uc_api.mjs        # 会话 / 头 / 解密 / parseBig / 课程层 / 内容 / 答案 / 提交 / 标记
 ├── scripts/uc_login.mjs      # CDP 起浏览器 → 登录 → 抓 jwt + cookie 写 session.json
 ├── scripts/uc_run.mjs        # 主流程：计划 → 两轮提交 → 标记 → 导出答案库
-└── reference/protocol.md     # 协议参考（接口、报文、题型、限流）
+├── reference/protocol.md     # 协议参考（接口、报文、题型、限流、601 排查记录）
+└── answers.md                # 一次 `--export` 的快照：整本书 288 组的题干 / 选项 / 正确答案 / 范文 / 我的答案 / 分数
 ```
