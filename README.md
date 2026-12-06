@@ -1,16 +1,16 @@
 # Unipus-Leaner
 
 **新视野大学英语（第四版）视听说教程1 · U校园答案库 + 自动做题 Skill**
-**宿主：dsh-go**
+**宿主：手机 dsh-go · 电脑 Node 脚本（`ucampus-autorun/`）· 电脑 Utalk Studio**
 
 一套能查、能抄、也能直接装进 **dsh-go** 技能库的 U校园（`cn.unipus.cloud`）视听说教程答案工程。
-Unit 1 / 3 / 5 的客观题已实测全部 **100 分**，答案按「单元 → 章节 → 小题」逐条对齐，另配一份把答案真正点进 App 的操作手册。
+客观题已实测全部 **100 分**，答案按「单元 → 章节 → 小题」逐条对齐，另配一份把答案真正点进 App 的操作手册。
 
 路径、注入位置、动作名、会话策略全部按 dsh-go 的约定写死；换宿主只需改 §[dsh-go 对接](#dsh-go-对接) 里的那一张表。
 
-![units](https://img.shields.io/badge/units-1%20%7C%203%20%7C%205-4c8bf5)
+![units](https://img.shields.io/badge/units-1%20%7C%202%20%7C%203%20%7C%204%20%7C%205%20%7C%206%20%7C%207-4c8bf5)
 ![score](https://img.shields.io/badge/objective-100%2F100-2ea44f)
-![host](https://img.shields.io/badge/host-dsh--go-orange)
+![host](https://img.shields.io/badge/host-dsh--go%20%7C%20node-orange)
 ![lang](https://img.shields.io/badge/lang-zh--CN-lightgrey)
 
 ---
@@ -18,6 +18,7 @@ Unit 1 / 3 / 5 的客观题已实测全部 **100 分**，答案按「单元 → 
 ## 目录
 
 - [这是什么](#这是什么)
+- [该装哪个（手机 / 电脑）](#该装哪个手机--电脑)
 - [仓库结构](#仓库结构)
 - [覆盖范围与分数](#覆盖范围与分数)
 - [快速使用](#快速使用)
@@ -45,18 +46,71 @@ U校园课程，教材《新视野大学英语（第四版）视听说教程1》
 
 设计上刻意做成「纯文本 + 无依赖」：答案能直接 grep，技能能直接丢进 `$DSH_GO_HOME/skills/`。
 
+## 该装哪个（手机 / 电脑）
+
+仓库里有两套东西，按设备选一套装就行（都装也不冲突）：
+
+| 设备 | 装什么 | 怎么用 | 适合 |
+|---|---|---|---|
+| **手机（dsh-go）** | 根目录的 `SKILL.md` + `answers.md`（技能名 `unipus-answers`），再把 `prompt-inject.md` 追加进项目指令 | 在 dsh-go 里说「U校园做题」「帮我把 Unit 5 做了」 | 想让 agent 在手机上真的点进去做（截屏 + 点元素） |
+| **电脑（脚本）** | `ucampus-autorun/` 整个目录（Node ≥ 22，零 npm 依赖） | `node scripts/uc_login.mjs` → `node scripts/uc_run.mjs --all` | 全自动、批量、跑整本书、导出答案库 |
+| **电脑（图形界面）** | [AutoUtalk Studio](https://github.com/Tat-akat/AutoUtalk/releases/tag/v1.12.0)（v1.12.0 起内置这套脚本） | 顶栏「平台 → U校园 视听说」 | 不想敲命令：登录、拉目录、跑题、看视频、答案库都在界面里 |
+
+> 手机只装 `SKILL.md` + `answers.md` 这两个文件就够了；`ucampus-autorun/` 是电脑用的，手机跑不了（要 Node）。
+
+### 手机：装进 dsh-go
+
+```powershell
+git clone https://github.com/Tat-akat/Unipus-Leaner.git
+cd Unipus-Leaner
+$go = if ($env:DSH_GO_HOME) { $env:DSH_GO_HOME } else { "$env:USERPROFILE\.dsh-go" }
+New-Item -ItemType Directory -Force "$go\skills\unipus-answers" | Out-Null
+Copy-Item .\SKILL.md   "$go\skills\unipus-answers\SKILL.md"   -Force
+Copy-Item .\answers.md "$go\skills\unipus-answers\answers.md" -Force
+Get-Content .\prompt-inject.md -Raw | Add-Content "$go\prompt-inject.md" -Encoding UTF8
+```
+
+- 装完重启 dsh-go；`config.json` 要 `approval: never` + `sandbox: danger-full-access` + `skills.autoLoad: true`（见 [dsh-go 对接](#dsh-go-对接)）。
+- 只在某个工作区生效：把 `unipus-answers/` 放到 `<workspace>\.dsh-go\skills\` 下，不碰全局家目录。
+- 用共享技能库（`~/.agents/skills`）：把 `unipus-answers/` 放进源目录，再在 `targets.json` 加一条指向 `$DSH_GO_HOME\skills` 的 target。
+- 手机端没有 Node，所以口语评测 / 文件上传题走 `SKILL.md` 里的「替代路径」（合成语音 + 假麦克风）。
+
+### 电脑：装 Node 脚本
+
+```powershell
+git clone https://github.com/Tat-akat/Unipus-Leaner.git
+cd Unipus-Leaner\ucampus-autorun
+node --version                                        # 需要 v22 以上（用内置 fetch / WebSocket）
+node scripts/uc_login.mjs --user <手机号> --pass '<密码>'   # 或不带参数，在弹出的浏览器里手动登录
+node scripts/uc_run.mjs --list                        # 课程 + 题型统计 + 待做清单
+node scripts/uc_run.mjs --all                         # 做掉所有未完成的组
+node scripts/uc_video.mjs --rate 2                    # 视频组：在播放器里 2 倍速看完
+node scripts/uc_run.mjs --export                      # 整本书答案库（只读，不提交）
+```
+
+- 不用 `npm install`；会话与产物默认在 `~/.ucampus-autorun/`（`session.json`、`out/answers.md`）。
+- 参数、限流、题型策略见 [`ucampus-autorun/SKILL.md`](./ucampus-autorun/SKILL.md)。
+
+### 电脑：装 Studio（图形界面）
+
+1. 下载 [AutoUtalk v1.12.0](https://github.com/Tat-akat/AutoUtalk/releases/tag/v1.12.0) 的 `AutoUtalk.Studio.zip`，解压到任意目录。
+2. 双击 `Start Utalk Studio.bat`，浏览器会打开 `http://127.0.0.1:8790`。
+3. 顶栏「平台」选 **U校园 视听说** → 填账号密码点「登录 U校园」（或留空，在弹出的浏览器里登录）→「拉取课程目录」。
+4. 「跑完所有未完成」做题；「看视频（自动倍速）」把视频组播完；右下「刷新答案库」看答案。
+
 ## 仓库结构
 
 ```
 Unipus-Leaner/
-├── README.md      # 本文件：项目说明 + dsh-go 对接 + AI 运行契约
-├── SKILL.md       # dsh-go 技能定义：入口、做题循环、点击规则、故障处理
-├── answers.md     # 答案库：Unit 1 / 3 / 5 全部答案与分数总表
+├── README.md      # 本文件：项目说明 + 该装哪个 + dsh-go 对接 + AI 运行契约
+├── SKILL.md       # dsh-go 技能定义（手机）：入口、做题循环、点击规则、故障处理
+├── answers.md     # 答案库：全书 7 个单元答案 + 分数总表 + 文末「全书答案补充」
 ├── prompt-inject.md  # 追加进 dsh-go 项目指令的运行契约
-├── ucampus-autorun/  # 全自动做题 skill（Node 脚本，直接打平台接口）
+├── ucampus-autorun/  # 全自动做题 skill（电脑，Node 脚本，直接打平台接口）
 │   ├── SKILL.md
-│   ├── scripts/{uc_api.mjs, uc_login.mjs, uc_run.mjs}
-│   └── reference/protocol.md
+│   ├── scripts/{uc_api.mjs, uc_browser.mjs, uc_login.mjs, uc_run.mjs, uc_video.mjs}
+│   ├── reference/protocol.md
+│   └── answers.md        # 一次 --export 的整本书答案快照
 └── LICENSE
 ```
 
@@ -87,18 +141,11 @@ grep -n "Role-play" answers.md     # 定位章节
 
 填空题按空号顺序抄，选项题抄字母即可 —— 但**抄完要回读一遍解析页**，颜色判断容易错行。
 
-### 2. 装成 dsh-go 技能
+### 2. 装成技能 / 脚本
 
-```powershell
-$go = if ($env:DSH_GO_HOME) { $env:DSH_GO_HOME } else { "$env:USERPROFILE\.dsh-go" }
-New-Item -ItemType Directory -Force "$go\skills\unipus-answers" | Out-Null
-Copy-Item .\SKILL.md        "$go\skills\unipus-answers\SKILL.md"   -Force
-Copy-Item .\answers.md      "$go\skills\unipus-answers\answers.md" -Force
-Get-Content .\prompt-inject.md -Raw | Add-Content "$go\prompt-inject.md" -Encoding UTF8
-```
-
-工作区级安装改成 `<workspace>\.dsh-go\skills\unipus-answers\`，不碰全局家目录。
-装好后，说「U校园做题」「帮我把 Unit 5 做了」「New Horizon 答案」即可命中。
+按设备选一套，步骤见 [该装哪个（手机 / 电脑）](#该装哪个手机--电脑)：
+手机装 `SKILL.md` + `answers.md` 进 dsh-go；电脑用 `ucampus-autorun/`（Node 脚本）或 Utalk Studio 图形界面。
+装好后，手机端说「U校园做题」「帮我把 Unit 5 做了」「New Horizon 答案」即可命中。
 
 ### 3. 让 agent 自己点
 
@@ -109,8 +156,8 @@ Get-Content .\prompt-inject.md -Raw | Add-Content "$go\prompt-inject.md" -Encodi
 
 ## 全自动做题（ucampus-autorun）
 
-不点界面、直接打平台接口的 Node 脚本版：`ucampus-autorun/`。
-登录取会话 → 课程树 → 进度 → 逐组「先提交一次逼出公开答案 → 按答案重提」→ 视频 / 文本 / 自评标记已学 → 导出答案库。
+**电脑专用**（手机跑不了 Node）：不点界面、直接打平台接口的 Node 脚本版，装法见 [该装哪个](#该装哪个手机--电脑)。
+登录取会话 → 课程树 → 进度 → 逐组「先提交一次逼出公开答案 → 按答案重提」→ 视频在播放器里倍速看完 → 导出答案库。
 
 ```bash
 cd ucampus-autorun
@@ -279,6 +326,9 @@ STABILITY ANCHORS：
 
 ## 更新记录
 
+- **2026-12-06** — README 新增「该装哪个（手机 / 电脑）」：手机装 `SKILL.md` + `answers.md` 进 dsh-go，电脑装 `ucampus-autorun/`（Node）或 Utalk Studio 图形界面，各附安装与验证步骤。
+- **2026-12-06** — `answers.md` 文末补上「全书答案补充」：7 个单元逐题答案（客观题选项原文、主观题范文、讨论区短评、录音题朗读句子），由自动做题时平台公开的正确答案整理；`ucampus-autorun/answers.md` 同步刷新。
+- **2026-12-06** — 新增 `uc_video.mjs`：视频组在播放器里 N 倍速自动看完（`--view` 顺带处理必修的文本 / 自评 / 讨论区）；新增 `uc_browser.mjs` 浏览器封装。
 - **2026-12-06** — 新增 `ucampus-autorun/`：Node 脚本版全自动做题 skill（登录 / 课程树 / 两轮满分 / 标记已学 / 答案库导出），协议笔记在 `reference/protocol.md`；Utalk Studio 顶栏加了「U校园 视听说」平台入口。
 - **2026-12-06** — Unit 1 / 3 / 5 客观题全部实测 100；建立答案库与做题 skill；加入 dsh-purge 运行契约。
 - **2026-12-06** — 项目更名 **Unipus-Leaner**；路径、装配命令、会话策略、动作映射改为 **dsh-go** 专用。
