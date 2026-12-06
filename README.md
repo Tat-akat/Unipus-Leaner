@@ -67,12 +67,12 @@ Unipus-Leaner/
 | **Unit 1** | A break for fun | Taking in / Speaking out / Further listening / Wrapping up / Unit test | 全 100（Taking in Ex1 满分即 50） |
 | **Unit 3** | Wit and fit | 同上 | 全 100（录音题见「替代路径」） |
 | **Unit 5** | Get from A to B | 同上 | 全 100（录音题见「替代路径」） |
-| Unit 2 / 4 / 6 / 7 | — | — | 未做 |
+| Unit 2 / 4 / 6 / 7 + Course preview | Life moments / Wit and fit 之外的其余单元 | 全部章节 | 客观题全 100（答案在 `answers.md` 文末「全书答案补充」） |
 
 章节内部结构固定为 7 段：`Learning objectives / Opening up / Taking in / Speaking out / Further listening / Wrapping up / Unit test`。
 Unit test 再分 `News report / Conversation / Passage` 三小节，三节都要绿。
 
-完整逐题分数见 [`answers.md` 末尾的总表](./answers.md)。
+完整逐题分数见 [`answers.md` 末尾的总表](./answers.md)；全书逐题答案（含主观题范文、讨论区短评、录音题朗读句子）见 [`answers.md` 文末的「全书答案补充」](./answers.md)。
 
 ## 快速使用
 

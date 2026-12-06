@@ -8,7 +8,7 @@ whenToUse: 要在 U校园（cn.unipus.cloud）里做或核对《新视野大学�
 
 U校园课程（2026 级大学英语）
 教材：新视野大学英语（第四版）视听说教程1
-**完成状态：Unit 1 / 3 / 5 的客观题全部 100 分**（Unit 1 Taking in Ex1 满分就是 50）。
+**完成状态：Unit 1 / 3 / 5 的客观题全部 100 分**（Unit 1 Taking in Ex1 满分就是 50）；Unit 2 / 4 / 6 / 7 与 Course preview 的答案已补进 `answers.md` 文末「全书答案补充」。
 
 ---
 
@@ -245,4 +245,4 @@ await ctx.addInitScript(() => {
 - Unit 1：Taking in / Speaking out / Further listening / Wrapping up / Unit test 全部完成（客观题 100，Ex1 满分 50）
 - Unit 3：全部完成（客观题 100；录音题与部分讨论按上面的替代路径补）
 - Unit 5：全部完成（客观题 100；录音题同上）
-- 未做：Unit 2 / 4 / 6 / 7
+- Unit 2 / 4 / 6 / 7 与 Course preview：答案已由自动做题补进 `answers.md` 文末「全书答案补充」（客观题均 100；录音题只给了要朗读的句子）

@@ -1,7 +1,6 @@
-# 新视野大学英语（第四版）视听说教程1 · 答案库（导出）
+﻿# 新视野大学英语（第四版）视听说教程1 · 答案库（导出）
 
-- 课程：U校园 · 新视野大学英语（第四版）视听说教程1
-- 生成时间：2026-12-06T07:07:58.366Z
+- 生成时间：2026-12-06T09:41:54.092Z
 - 组数：288 · 有分组的平均得分 47%
 
 
@@ -94,13 +93,13 @@
 
 ### Vocabulary  `oral-sentence` 得分 0%
 1. Classic of Tea → ****
-2. (题干见原文) → ****
-3. (题干见原文) → ****
-4. (题干见原文) → ****
-5. (题干见原文) → ****
-6. (题干见原文) → ****
-7. (题干见原文) → ****
-8. (题干见原文) → ****
+2. a treasure house of ancient Chinese culture → ****
+3. tea ceremony → ****
+4. appreciating tea → ****
+5. cultivate morality → ****
+6. acquire etiquette → ****
+7. Gongfu tea → ****
+8. oolong tea → ****
 
 ### Exercise 1  `basic-scoop-content,oral-sentence` 得分 50%
 
@@ -447,12 +446,12 @@
    - 选项：A. True. | B. False.
 
 ### Vocabulary  `oral-sentence` 得分 0%
-1. (题干见原文) → ****
-2. (题干见原文) → ****
-3. (题干见原文) → ****
-4. (题干见原文) → ****
-5. (题干见原文) → ****
-6. (题干见原文) → ****
+1. Yunnan folk song → ****
+2. in earnest → ****
+3. show consideration for others → ****
+4. earn respect with their own efforts → ****
+5. fulfill one’s dream → ****
+6. public welfare sector → ****
 
 ### Exercise 1  `video-dub` 得分 0%
 1. As a quote from Plato goes, "The object of education is to teach us to love what is beautiful". → ****
@@ -785,15 +784,15 @@
    - 选项：A. True. | B. False.
 
 ### Vocabulary  `oral-sentence` 得分 0%
-1. (题干见原文) → ****
-2. (题干见原文) → ****
+1. traditional Chinese medicine → ****
+2. circulation of yin and yang → ****
 3. an upright and balanced seated posture → ****
-4. (题干见原文) → ****
-5. (题干见原文) → ****
-6. (题干见原文) → ****
-7. (题干见原文) → ****
-8. (题干见原文) → ****
-9. (题干见原文) → ****
+4. supple and smooth movements → ****
+5. the beautiful blend of strength and softness → ****
+6. respect teachers and conform to moral norms → ****
+7. being humble but not being arrogant and complacent → ****
+8. peace and harmony → ****
+9. the treasure of Chinese martial arts → ****
 
 ### Exercise 1  `basic-scoop-content,oral-sentence` 得分 50%
 
@@ -1116,12 +1115,12 @@
    - 选项：A. True. | B. False.
 
 ### Vocabulary  `oral-sentence` 得分 0%
-1. (题干见原文) → ****
-2. (题干见原文) → ****
-3. (题干见原文) → ****
-4. (题干见原文) → ****
-5. (题干见原文) → ****
-6. (题干见原文) → ****
+1. retain a fascinating charm → ****
+2. with tastes of original local life → ****
+3. economic growth engine → ****
+4. cultural and creative block → ****
+5. cultural gene → ****
+6. new first-tier city in China → ****
 
 ### Exercise 1  `basic-scoop-content,oral-sentence` 得分 50%
 
@@ -1451,12 +1450,12 @@
 4. (题干见原文) → **comprehensive**
 
 ### Vocabulary  `oral-sentence` 得分 0%
-1. (题干见原文) → ****
-2. (题干见原文) → ****
-3. (题干见原文) → ****
-4. (题干见原文) → ****
-5. (题干见原文) → ****
-6. (题干见原文) → ****
+1. boost employment and entrepreneurship → ****
+2. promote industrial development → ****
+3. give rise to the plateau’s vitality → ****
+4. shorten the travel time for people in remote areas → ****
+5. a moderately prosperous society → ****
+6. an infrastructure miracle → ****
 
 ### Exercise 1  `video-dub` 得分 0%
 1. As an important part of the Sichuan-Xizang Railway, the Lhasa-Nyingchi Railway has facilitated local people's travel, boosted employment and entrepreneurship, and promoted industrial development since it was put into operation. → ****
@@ -1832,10 +1831,10 @@
    - 选项：A. True. | B. False.
 
 ### Vocabulary  `oral-sentence` 得分 0%
-1. (题干见原文) → ****
-2. (题干见原文) → ****
-3. (题干见原文) → ****
-4. (题干见原文) → ****
+1. artificial breeding → ****
+2. sustainable development → ****
+3. become a member of the local wild population → ****
+4. training baby pandas on survival skills via their mothers → ****
 
 ### Exercise 1  `video-dub` 得分 0%
 1. Since 2003, giant pandas have begun to learn survival skills such as identifying natural enemies and predation in wild training bases. → ****
