@@ -1,6 +1,6 @@
 # U校园（ucloud / uai / ucontent）协议参考
 
-> 2026-12-06 实测，账号 17343138414（张静远 / 成都理工大学），教材《新视野大学英语（第四版）视听说教程1》。
+> 2026-12-06 实测（某高校账号），教材《新视野大学英语（第四版）视听说教程1》。
 > 脚本实现见 [`../scripts/uc_api.mjs`](../scripts/uc_api.mjs)。
 
 ## 1. 域名与登录
@@ -217,19 +217,15 @@ analysis: {"children":[{"analysis":"<p>参考范文</p>"}],"analysis":""}
 
 处理：组间留 4–6 秒间隔；命中 600001 时按 40s / 80s / 120s … 退避重试（`uc_run.mjs` 已内置）。
 
-## 8. 目标账号关键 id（示例）
+## 8. 关键 id 从哪来（字段位置，不含真实值）
 
 ```
-openId            a1a26083e0c04df6ab542c260aa943a2
-school            10354（成都理工大学）
-courseId          350472   classId 1835892068626030777
-视听说教程1        resourceId 20001211033
-                  instanceId course-v2:7585704ef012463+nhce_4_vls_1+20240205
-                  strategyId 1290395
-单元（7）          71e31dc39002af7 Course preview / 74112ed2a002c50 A break for fun /
-                  74112efa0002750 Life moments / 741130b20002c50 Wit and fit /
-                  74113415a002750 Relax and explore / 741134c71002750 Get from A to B /
-                  741135b5a002c50 Wild and wonderful
+openId            jwt payload 里的 openId（ucontent 的 u-openid / x-csrftoken 都用它）
+school            GET uai /api/account/user/info → value.userInfo.school
+courseId/classId  GET uai /api/cmgt/course/getCourseListByStudent → courseList[].courseId / classId
+教材资源          courseList[].courseResourceList[] → id（courseResourceId）/ instanceId / strategyId
+单元              课程树 units[].id；组 = 树里 role=group 的节点 id（16 位十六进制字符串）
+题目              内容接口返回的 items[].id（19 位整数，必须当字符串处理）
 ```
 
 ## 9. 口语评测（未实现，接口备查）
