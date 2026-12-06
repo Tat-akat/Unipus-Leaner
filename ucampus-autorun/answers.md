@@ -1,9 +1,9 @@
 # 新视野大学英语（第四版）视听说教程1 · 答案库（导出）
 
 - 课程：2026级大学英语（陈雪）
-- 生成时间：2026-12-06T04:48:42.153Z
+- 生成时间：2026-12-06T05:11:28.111Z
 - 账号：张静远
-- 组数：288 · 有分组的平均得分 45%
+- 组数：288 · 有分组的平均得分 47%
 
 
 ## Course preview
@@ -39,10 +39,9 @@
 
 ### Listening  skills  `video-point-read`  （无题目，已标记）
 
-### Exercise 1  `multichoice` 得分 50%
+### Exercise 1  `multichoice` 得分 100%
 1. The questions: → **A / C / E / F**
    - 选项：A. Can you tell us how and when the festival started? | B. How long does the festival last? | C. How are the ice sculptures created for the festival? | D. What activities can people take part in at the festival? | E. What else makes the festival special? | F. What happens to the ice sculptures after the festival?
-   - 我的答案：A / C
 
 ### Exercise 2  `basic-scoop-content` 得分 100%
 
@@ -161,20 +160,17 @@
 2. (题干见原文) → **friends**
 3. (题干见原文) → **university**
 
-### Exercise 3  `sequence` 得分 40%
+### Exercise 3  `sequence` 得分 100%
 
 > Question: Do they go out a lot?
 1. → **A**
    - 选项：A. I do go out quite a lot, yeah. | B. Yes, I go out sometimes in the village. | C. No, we don't go out a lot &ndash; um, possibly weekends. | D. Not too regularly. Weekends. | E. Um, not so much, but I like it a lot.
 2. → **C**
    - 选项：A. I do go out quite a lot, yeah. | B. Yes, I go out sometimes in the village. | C. No, we don't go out a lot &ndash; um, possibly weekends. | D. Not too regularly. Weekends. | E. Um, not so much, but I like it a lot.
-   - 我的答案：B
 3. → **D**
    - 选项：A. I do go out quite a lot, yeah. | B. Yes, I go out sometimes in the village. | C. No, we don't go out a lot &ndash; um, possibly weekends. | D. Not too regularly. Weekends. | E. Um, not so much, but I like it a lot.
-   - 我的答案：C
 4. → **B**
    - 选项：A. I do go out quite a lot, yeah. | B. Yes, I go out sometimes in the village. | C. No, we don't go out a lot &ndash; um, possibly weekends. | D. Not too regularly. Weekends. | E. Um, not so much, but I like it a lot.
-   - 我的答案：D
 5. → **E**
    - 选项：A. I do go out quite a lot, yeah. | B. Yes, I go out sometimes in the village. | C. No, we don't go out a lot &ndash; um, possibly weekends. | D. Not too regularly. Weekends. | E. Um, not so much, but I like it a lot.
 
@@ -277,7 +273,7 @@
 ### Step 2  `single-choice` 得分 0%
 1. The guest to interview: → **A**
    - 选项：A. Su Shi | B. Leonardo da Vinci
-2. Your role: → **A**
+2. Your role: → **B**
    - 选项：A. interviewer | B. Su Shi | C. Leonardo da Vinci | D. audience
 
 ### Step 3  `short_answer` 得分 0%
@@ -286,9 +282,9 @@
 1. Write down your list or notes. → **It is a very interesting topic. I have learned a lot from it.**
 
 ### Interviewing a famous person  `multichoice,multiFileUpload` 得分 0%
-1. Interviewer's / Audience's checklist → **It is a very interesting topic. I have learned a lot from it.**
+1. Interviewer's / Audience's checklist → **A**
    - 选项：A. Ask proper questions to get the information needed. | B. Ask follow-up questions to get extra information. | C. Make comments on the interviewee's answers. | D. Speak clearly and confidently throughout the interview.
-2. Interviewee's checklist → **It is a very interesting topic. I have learned a lot from it.**
+2. Interviewee's checklist → **B**
    - 选项：A. Give clear answers to the questions. | B. Give extra information when answering the questions. | C. Speak clearly and logically throughout the interview.
 
 > Interviewer's / Audience's checklist Ask proper questions to get the information needed. Ask follow-up questions to get extra information. Make comments on the interviewee's answers. Speak clearly and confidently throughout the interview. Interviewee's checklist Give clear answers to the questions. Give extra information when answering the questions. Speak clearly and logically throughout the interview.
@@ -433,25 +429,21 @@
 > Would you like to be a volunteer teacher in a remote area someday? Why or why not?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Exercise 1  `single-choice` 得分 0%
+### Exercise 1  `single-choice` 得分 100%
 1. Why is the French movie Les Choristes repeatedly mentioned in the video? → **B**
    - 选项：A. It is a world-renowned movie. | B. A story similar to that in the movie also happened in China. | C. It is a movie that the children of Datang Village love. | D. It inspired Wang Jinmei to become a volunteer teacher.
-   - 我的答案：A
 2. What is the video mainly about? → **C**
    - 选项：A. The popularity and influence of the French movie Les Choristes in China. | B. The formation and operation of art troupes in China's major cities. | C. A Chinese volunteer teacher helps rural children realize their dreams through music. | D. The object of education is to teach us to love what is beautiful.
-   - 我的答案：A
 
-### Exercise 2  `single-choice` 得分 60%
+### Exercise 2  `single-choice` 得分 100%
 1. Wang Jinmei planned to set up an art troupe when she saw the children at the primary school. → **B**
    - 选项：A. True. | B. False.
-   - 我的答案：A
 2. The primary school provided a music classroom and instruments for Wang Jinmei. → **B**
    - 选项：A. True. | B. False.
 3. By learning music, some children in Wang Jinmei's art troupe became happier and more outgoing. → **A**
    - 选项：A. True. | B. False.
 4. People's love and support have helped the children to hold a special concert at an international metropolis. → **A**
    - 选项：A. True. | B. False.
-   - 我的答案：B
 5. More and more young Chinese are dedicated to public welfare, particularly focusing on issues related to children and education. → **A**
    - 选项：A. True. | B. False.
 
@@ -476,25 +468,21 @@
 ### Exercise 2  `oral-personal-state` 得分 0%
 1. You are going to share the story of Wang Jinmei with foreign audiences on a social media platform. Your introduction needs to show how the young volunteer teacher helped the children fulfill their dreams through music. You also need to make a comment on the story. → ****
 
-### Before you view  `basic-scoop-content-dropdown` 得分 33%
+### Before you view  `basic-scoop-content-dropdown` 得分 100%
 
 > 1. Who are the people in the pictures A-C? Pictures A: ____1____ Pictures B: ____2____ Pictures C: ____3____ 2. Where is the place shown in each picture? Pictures A: ____4____ Pictures B: ____5____ Pictures C: ____6____
 1. (题干见原文) → **C**
    - 选项：A. Joseph Sekar | B. Billy Ellis | C. Elvira
-   - 我的答案：A
 2. (题干见原文) → **B**
    - 选项：A. Joseph Sekar | B. Billy Ellis | C. Elvira
 3. (题干见原文) → **A**
    - 选项：A. Joseph Sekar | B. Billy Ellis | C. Elvira
-   - 我的答案：C
 4. (题干见原文) → **C**
    - 选项：A. a city in India | B. mountains of Colorado in the U.S.A. | C. a village in Peru
-   - 我的答案：A
 5. (题干见原文) → **B**
    - 选项：A. a city in India | B. mountains of Colorado in the U.S.A. | C. a village in Peru
 6. (题干见原文) → **A**
    - 选项：A. a city in India | B. mountains of Colorado in the U.S.A. | C. a village in Peru
-   - 我的答案：C
 
 ### Exercise 1  `single-choice` 得分 100%
 1. When does Joseph Sekar feed the parakeets? → **D**
@@ -633,7 +621,7 @@
 2. Your radio program: → **It is a very interesting topic. I have learned a lot from it.**
 
 ### Making a radio program on unusual experiences  `multichoice,multiFileUpload` 得分 0%
-1. Checklist → **It is a very interesting topic. I have learned a lot from it.**
+1. Checklist → **A**
    - 选项：A. Summarize the survey results in an organized way. | B. Create a unique name, an interesting introduction, and a clear conclusion for the program. | C. Use recordings to enhance the liveliness of the program. | D. Use an appropriate tone of voice to make the program engaging.
 
 > Checklist Summarize the survey results in an organized way. Create a unique name, an interesting introduction, and a clear conclusion for the program. Use recordings to enhance the liveliness of the program. Use an appropriate tone of voice to make the program engaging.
@@ -973,7 +961,7 @@
 1. Your analysis: → **It is a very interesting topic. I have learned a lot from it.**
 
 ### Reporting on a sports survey  `multichoice,multiFileUpload` 得分 0%
-1. Checklist → **It is a very interesting topic. I have learned a lot from it.**
+1. Checklist → **A**
    - 选项：A. Analyze the survey results thoroughly. | B. Present the survey results in an organized and logical way. | C. Use visual aids effectively to help illustrate the survey results. | D. Use different words and sentence patterns to add variety to the presentation.
 
 > Checklist Analyze the survey results thoroughly. Present the survey results in an organized and logical way. Use visual aids effectively to help illustrate the survey results. Use different words and sentence patterns to add variety to the presentation.
@@ -1303,7 +1291,7 @@
 1. The content of your presentation: → **It is a very interesting topic. I have learned a lot from it.**
 
 ### Introducing a town / city in China  `multichoice,multiFileUpload` 得分 0%
-1. Checklist → **It is a very interesting topic. I have learned a lot from it.**
+1. Checklist → **A**
    - 选项：A. Describe the town / city in an organized way. | B. Use some of the key expressions to describe the town / city. | C. Use visual aids to make the presentation both informative and attractive. | D. Pause to check for the audience's understanding if necessary.
 
 > Checklist Describe the town / city in an organized way. Use some of the key expressions to describe the town / city. Use visual aids to make the presentation both informative and attractive. Pause to check for the audience's understanding if necessary.
@@ -1679,7 +1667,7 @@
 4. Conclusion: it has made distance almost irrelevant.**
 
 ### Talking about a great invention  `multichoice,multiFileUpload` 得分 0%
-1. Checklist → **It is a very interesting topic. I have learned a lot from it.**
+1. Checklist → **A**
    - 选项：A. Organize the presentation in a logical way. | B. Use appropriate visual aids to enhance the presentation. | C. Use different words and sentence patterns to add variety to the presentation. | D. Prepare to answer questions from the audience.
 
 > Checklist Organize the presentation in a logical way. Use appropriate visual aids to enhance the presentation. Use different words and sentence patterns to add variety to the presentation. Prepare to answer questions from the audience.
@@ -2020,7 +2008,7 @@
 1. Your notes: → **It is a very interesting topic. I have learned a lot from it.**
 
 ### Talking about a natural wonder  `multichoice,multiFileUpload` 得分 0%
-1. Checklist → **It is a very interesting topic. I have learned a lot from it.**
+1. Checklist → **A**
    - 选项：A. Introduce the specific facts about the place in a logical way. | B. Use varied expressions and sentence structures to describe the place. | C. Use appropriate tenses in the presentation. | D. Use visual aids to make the presentation easy to understand and appealing to the audience.
 
 > Checklist Introduce the specific facts about the place in a logical way. Use varied expressions and sentence structures to describe the place. Use appropriate tenses in the presentation. Use visual aids to make the presentation easy to understand and appealing to the audience.
