@@ -117,6 +117,7 @@ cd ucampus-autorun
 node scripts/uc_login.mjs --user <手机号> --pass '<密码>'   # 或不带参数，手动登录
 node scripts/uc_run.mjs --list                              # 课程 + 题型统计 + 待做清单
 node scripts/uc_run.mjs --all                               # 做掉所有未完成的组
+node scripts/uc_video.mjs --rate 2                          # 视频组：在播放器里 2 倍速看完
 node scripts/uc_run.mjs --export                            # 整本书答案库（只读，不提交）
 ```
 
@@ -124,8 +125,9 @@ node scripts/uc_run.mjs --export                            # 整本书答案库
 |---|---|
 | 客观题（单选 / 多选 / 下拉 / 排序） | 两轮满分：先提交一次，平台公开正确答案，再按答案重提 |
 | 主观填空 / 简答 | 抄平台解析里的范文；填空没范文就填题干里的示例词 |
-| 视频 / 文本 / 自评 | 直接标记已学 |
-| 讨论区 | 提交一条英文短评 |
+| 视频 | `uc_video.mjs`：打开播放器、注入倍速脚本、自动播完，平台正常标记已完成（`--view` 顺带处理必修的文本 / 自评 / 讨论区） |
+| 文本 / 自评 | 打开一次播放器平台就会标记（仅必修组；选修组平台不翻 `pass`，也不计进度） |
+| 讨论区 | `uc_video.mjs --view` 在播放器里自动发一条英文短评；`uc_run.mjs` 也会提交一次短评 |
 | 口语评测 / 文件上传 | 只空提交标记完成，不拿分（接口备查见 `reference/protocol.md`） |
 | 答案库 | `out/answers.md`（人读）+ `out/answers.json`（机器可读），含题干、选项、正确答案、范文、我的答案、分数 |
 

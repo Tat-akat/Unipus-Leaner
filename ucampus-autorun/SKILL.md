@@ -61,7 +61,10 @@ node scripts/uc_run.mjs --list
 # 3) 开做（默认只做未完成的组）
 node scripts/uc_run.mjs --all
 
-# 4) 整本书的答案库（不提交：题目 + 公开答案 + 我的作答 + 分数）
+# 4) 视频组：真的在播放器里 2 倍速看完（平台才会标记已完成）
+node scripts/uc_video.mjs --rate 2
+
+# 5) 整本书的答案库（不提交：题目 + 公开答案 + 我的作答 + 分数）
 node scripts/uc_run.mjs --export
 ```
 
@@ -113,6 +116,32 @@ node scripts/uc_run.mjs --export
 > **混编组**：一个组里有多个 item 时，没有题目的子项也要放进 `quesDatas`（`children: []`）；
 > `role-play` 子项**整个对话只算一题**（按行提交会报 `300100 题目数量不匹配`）。
 
+## 视频组：自动 N 倍速看完（`uc_video.mjs`）
+
+平台对脚本直接调「标记已学」接口返回 601，所以视频这类「看过就算」的组必须真的在播放器里播一遍：
+
+```bash
+node scripts/uc_video.mjs                 # 所有未完成的视频组，2 倍速
+node scripts/uc_video.mjs --rate 3 --limit 2
+node scripts/uc_video.mjs --groups 71e31e4d20024c9 --force
+node scripts/uc_video.mjs --view          # 顺带把必修的文本 / 自评 / 讨论区也在播放器里打开一遍
+node scripts/uc_video.mjs --attach        # 复用已经在跑的调试浏览器（默认端口 9333）
+```
+
+流程：起 / 复用带调试端口的浏览器 → 打开播放器该组页面 → 注入脚本把页面里所有 `video` / `audio` 设成 N 倍速、静音、自动播放 →
+播完轮询 `course_progress` 直到该组 `pass=1` → 下一组。
+
+要点：
+
+- **只改 hash 不会让播放器重新加载**，脚本会先跳 `about:blank` 再进目标组。
+- 播放器首次打开会跳 `sso.unipus.cn/sso/login`（密码登录，无验证码）：给了 `--user/--pass`（或 `UC_USER` / `UC_PASS`）就自动填表登录，
+  否则会在窗口里等你手动登录一次（`--login-wait`，默认 180s）。
+- 浏览器 profile 是 `<home>/browser-profile`，端口默认 9333（`--port` / `UC_CDP_PORT`），和 `uc_login.mjs` 共用。
+- 每组超时 `--timeout`（默认 900s）；播完 30s 平台还没标记就报「播完但平台还没标记」并继续下一组。
+- `--view` 额外处理文本 / 自评 / 讨论区：**文本组打开一次播放器平台就会标记完成**；讨论区会自动发一条英文短评；
+  但只有**必修**（`strategies.required=true`）的组平台才翻 `pass`，选修组怎么操作都不翻（`--view-all` 连选修一起打开）。
+- 课程进度看的是「必修点」：资源进度 `finishPointNum / totalPointNum` 满 146/146 即全部必修完成。
+
 ## 限流
 
 连续提交约 6–8 次会返回 `{"code":600001,"msg":"您的操作过于频繁，请休息几分钟后再继续学习吧!"}`。
@@ -132,10 +161,12 @@ node scripts/uc_run.mjs --export
 
 - **口语评测未实现**（`record` / `role-play` / `video-dub` / `ai-spoken` / `oral-personal-state`）：只空提交标记完成，不产生分数。接口备查见 `reference/protocol.md` 第 9 节。
 - **文件上传题**（`multiFileUpload`）只空提交。
-- **视频 / 文本 / 自评 / 讨论区的「已完成」打不上**：
-  - 标记接口 `POST /api/mobile/user_group/<cid>/<gid>/progress` 对脚本请求一律返回 **601**（换 courseId 形态、结尾斜杠、真实 csrftoken、`uni-client-ver`、移动端 token 都试过），所以这三类组只能靠播放器里点一次；
-  - 讨论区用 `newExploration/submit` 提交短评会返回 `state=1`，但 `progress/v2` 与 `course_progress` 都不翻 `pass`（`lastSubmit` 仍为 null），说明平台用的是另一条讨论区链路。
-  - 提交本身不报错，答案库照常导出；只是平台进度条上这几类组仍显示未完成。
+- **视频 / 文本 / 自评 / 讨论区的「已完成」打不上**（脚本接口层面）：
+  - 标记接口 `POST /api/mobile/user_group/<cid>/<gid>/progress` 对脚本请求一律返回 **601**（换 courseId 形态、结尾斜杠、真实 csrftoken、`uni-client-ver`、移动端 token 都试过）；
+  - **视频组用 `uc_video.mjs` 在播放器里 N 倍速看完**，平台正常标记完成；**文本组打开一次播放器也会被标记**；
+  - 讨论区可以用 `uc_video.mjs --view` 在播放器里自动发一条短评（能发出去），但组是否翻 `pass` 取决于平台；
+  - **只有必修组（`strategies.required=true`）平台才翻 `pass`**，选修组（部分讨论区 / 文本 / 自评）怎么操作都不翻，也不计入课程进度。
+  - 提交本身不报错，答案库照常导出。
 - 平台 id 是 64 位整数，脚本里统一用 `parseBig` 保留字符串，别用 `JSON.parse` 直接读。
 
 ## 文件
@@ -144,8 +175,10 @@ node scripts/uc_run.mjs --export
 ucampus-autorun/
 ├── SKILL.md                  # 本文件
 ├── scripts/uc_api.mjs        # 会话 / 头 / 解密 / parseBig / 课程层 / 内容 / 答案 / 提交 / 标记
+├── scripts/uc_browser.mjs    # 浏览器 + CDP 封装（起 / 复用调试端口、执行 JS、填 SSO 登录表）
 ├── scripts/uc_login.mjs      # CDP 起浏览器 → 登录 → 抓 jwt + cookie 写 session.json
 ├── scripts/uc_run.mjs        # 主流程：计划 → 两轮提交 → 标记 → 导出答案库
+├── scripts/uc_video.mjs      # 视频组：播放器里 N 倍速自动看完
 ├── reference/protocol.md     # 协议参考（接口、报文、题型、限流、601 排查记录）
 └── answers.md                # 一次 `--export` 的快照：整本书 288 组的题干 / 选项 / 正确答案 / 范文 / 我的答案 / 分数
 ```
