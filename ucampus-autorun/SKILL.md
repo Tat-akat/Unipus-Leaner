@@ -52,7 +52,7 @@ STABILITY ANCHORS：用用户语言作答；一轮一个完整结果；不循环
 cd ucampus-autorun
 
 # 1) 登录（二选一）：自动填表，或打开浏览器手动登录后自动抓会话
-node scripts/uc_login.mjs --user <REDACTED_PHONE> --pass '<REDACTED_PASSWORD>'
+node scripts/uc_login.mjs --user <手机号> --pass '<密码>'
 node scripts/uc_login.mjs                # 手动登录版；--attach 复用已在跑的调试浏览器
 
 # 2) 看课程与待做统计
