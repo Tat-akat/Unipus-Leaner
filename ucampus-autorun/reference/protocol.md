@@ -154,11 +154,25 @@ analysis: {"children":[{"analysis":"<p>参考范文</p>"}],"analysis":""}
 | task | short_answer | `text-area`，`rule.text` 空 | 抄 `analysis` 里的范文 |
 | task | multichoice,multiFileUpload | 两个 item：选择题 + 上传题 | 选择题两轮满分；上传题空提交 |
 | task | multiFileUpload | 只有上传题 | 空提交（只求标记完成） |
-| task | oral-sentence / oral-personal-state / video-dub / role-play / ai-spoken | `record` / `oral-personal-state` / `video-dub` / `role-play` / `ai-spoken`，`rule.text` 是要读的句子 | 需要音频评测，本 skill 只空提交标记完成 |
-| discussion | discussion | 1 个 `discussion` 子题 | 提交一条英文短评 |
-| video | video-point-read | 无子题 | `user_group/progress` 标记已学 |
+| task | oral-sentence / oral-personal-state / video-dub / role-play / ai-spoken | `record` / `oral-personal-state` / `video-dub` / `role-play` / `ai-spoken`，`rule.text` 是要读的句子 | 需要音频评测，本 skill 只空提交标记完成；**role-play 整个对话只算一题**（按行提交报 `300100 题目数量不匹配`） |
+| discussion | discussion | 1 个 `discussion` 子题 | 提交一条英文短评（提交成功，但 `progress/v2` 与 `course_progress` 都不翻 `pass`） |
+| video | video-point-read | 无子题 | `user_group/progress` 标记已学（**实测对脚本请求一律 601**，见下） |
 | text | text-learn | 无子题 | 同上 |
 | check | exit-ticket | 无子题 | 同上 |
+
+混编组（一个组多个 item）里，没有题目的子项也要放进 `quesDatas`（`children: []`），否则同样报 `300100`。
+
+## 6.1 标记已学为什么打不上（601）
+
+`POST /api/mobile/user_group/<instanceId>/<gid>/progress`（播放器里叫 `saveGroupProgress`，body `{groupId, status, version}`）对脚本请求一律返回 **HTTP 601**。已排除：
+
+- 报文形态：`version` 取 `""` / `default` / `publish_version` / `1` / `0` / `null`，带不带 `rid`、`courseId`、`openId`、`userId`，`status` 取 `1` / `2` / `true` / `"1"`
+- 路径：`progress` 与 `progress/`（结尾斜杠）；换 courseId 形态（instanceId / classId / courseId）分别得到 601 / 901 没有权限 / 404
+- 头：`appId`、`uni-client-ver: 12040`、真实 `csrftoken` cookie、`x-annotator-auth-token` 换门户 RS256 jwt（→401）、移动端 `ucamUserToken`
+- Content-Type：json / json;charset / form-urlencoded；Origin / Referer 有无
+
+播放器 bundle（`common-*.js`）确认这就是它调用的接口，说明拦截发生在网关/鉴权层（很可能要求门户下发的真实 annotator token 或移动端会话）。
+结论：视频 / 文本 / 自评这三类「看过就算」的组，脚本只能提交、不能把平台进度翻成已完成，需要在播放器里点一次。
 
 ## 7. 限流
 

@@ -107,8 +107,11 @@ node scripts/uc_run.mjs --export
 | `task / multichoice,multiFileUpload` | 选择题两轮满分；上传题空提交 |
 | `task / oral-sentence`、`oral-personal-state`、`video-dub`、`role-play`、`ai-spoken` | 需要音频评测：本 skill 只空提交，把组标记为已完成，不拿分 |
 | `task / multiFileUpload` | 空提交，只标记完成 |
-| `discussion / discussion` | 提交一条英文短评，标记完成 |
-| `video / video-point-read`、`text / text-learn`、`check / exit-ticket` | 标记已学 |
+| `discussion / discussion` | 提交一条英文短评（提交成功，但平台进度不会翻成已完成，见「已知限制」） |
+| `video / video-point-read`、`text / text-learn`、`check / exit-ticket` | 尝试标记已学（接口返回 601，见「已知限制」） |
+
+> **混编组**：一个组里有多个 item 时，没有题目的子项也要放进 `quesDatas`（`children: []`）；
+> `role-play` 子项**整个对话只算一题**（按行提交会报 `300100 题目数量不匹配`）。
 
 ## 限流
 
@@ -129,7 +132,10 @@ node scripts/uc_run.mjs --export
 
 - **口语评测未实现**（`record` / `role-play` / `video-dub` / `ai-spoken` / `oral-personal-state`）：只空提交标记完成，不产生分数。接口备查见 `reference/protocol.md` 第 9 节。
 - **文件上传题**（`multiFileUpload`）只空提交。
-- **讨论区**用 `newExploration/submit` 带评论文本提交，没有走独立讨论接口。
+- **视频 / 文本 / 自评 / 讨论区的「已完成」打不上**：
+  - 标记接口 `POST /api/mobile/user_group/<cid>/<gid>/progress` 对脚本请求一律返回 **601**（换 courseId 形态、结尾斜杠、真实 csrftoken、`uni-client-ver`、移动端 token 都试过），所以这三类组只能靠播放器里点一次；
+  - 讨论区用 `newExploration/submit` 提交短评会返回 `state=1`，但 `progress/v2` 与 `course_progress` 都不翻 `pass`（`lastSubmit` 仍为 null），说明平台用的是另一条讨论区链路。
+  - 提交本身不报错，答案库照常导出；只是平台进度条上这几类组仍显示未完成。
 - 平台 id 是 64 位整数，脚本里统一用 `parseBig` 保留字符串，别用 `JSON.parse` 直接读。
 
 ## 文件
