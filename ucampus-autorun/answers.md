@@ -1,7 +1,7 @@
 # 新视野大学英语（第四版）视听说教程1 · 答案库（导出）
 
 - 课程：2026级大学英语（陈雪）
-- 生成时间：2026-12-06T05:11:28.111Z
+- 生成时间：2026-12-06T07:07:58.366Z
 - 账号：张静远
 - 组数：288 · 有分组的平均得分 47%
 
@@ -27,12 +27,12 @@
 7. (题干见原文) → **almost every day**
 8. (题干见原文) → **people**
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > Can you name some famous ice and snow festivals?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > What activities do people usually do at ice and snow festivals?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -61,22 +61,22 @@
 1. The statements: → **B / C / D**
    - 选项：A. Mr. Zhang is a reporter during the Harbin International Ice and Snow Festival. | B. The artists arrange the ice blocks into desired shapes before cutting and shaping them into various sculptures. | C. The Harbin International Ice and Snow Festival is one of the largest ice and snow festivals in the world. | D. Besides skiing and skating, ice and snow sculpture competitions and ice lantern shows are also held during the festival. | E. All ice sculptures are left to melt naturally after the festival is over.
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > Would you like to go to the Harbin International Ice and Snow Festival? Why or why not?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > How do you think festivals like the Harbin International Ice and Snow Festival can benefit the host city and its local people?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > What do you know about tea, such as its history and ceremony?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > What do you think are the reasons why Chinese people like to drink tea?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -140,12 +140,12 @@
 5. (题干见原文) → **likes**
 6. (题干见原文) → **being together**
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > What do you think about Bestival? Would you like to go to a festival like Bestival? Why or why not?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > Of all the festivals held on your campus or in your city, which one do you like best? Why?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -184,17 +184,17 @@
 5. (题干见原文) → **west**
 6. (题干见原文) → **delicious meal**
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > Do you often go out for fun? Why or why not?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > When you go out for fun, where do you like to go and whom do you like to go with?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 3  `discussion` 得分 0%  （未做）
+### Discussion 3  `discussion` 得分 0%
 
 > What did you do last weekend? Did you enjoy it? Why or why not?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -708,12 +708,12 @@
 
 ### Learning objectives  `text-learn`  （无题目，已标记）
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > What kind of lifestyle is advocated by each saying? __ A good laugh and a long sleep are the best cures in the doctor's book. &mdash; Irish proverb __ Lack of activity destroys the good condition of every human being, while movement and methodical physical exercise save it and preserve it. &mdash; Plato ( ancient Greek philosopher ) __ Prevention is better than cure. &mdash; Desiderius Erasmus ( Dutch humanist ) __ Anxiety brings illness whereas tranquility fights it off. &mdash; Luo Tianyi ( Chinese physician of the Yuan Dynasty )
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > Which saying do you find most inspiring? Why? __ A good laugh and a long sleep are the best cures in the doctor's book. &mdash; Irish proverb __ Lack of activity destroys the good condition of every human being, while movement and methodical physical exercise save it and preserve it. &mdash; Plato ( ancient Greek philosopher ) __ Prevention is better than cure. &mdash; Desiderius Erasmus ( Dutch humanist ) __ Anxiety brings illness whereas tranquility fights it off. &mdash; Luo Tianyi ( Chinese physician of the Yuan Dynasty )
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -729,7 +729,7 @@
 3. → **Most of the fans are young people, especially students and office workers in their twenties. Many of them are women, and they usually gather in parks or on quiet streets after work or at weekends.**
 4. → **A beginner does not have to spend much. A complete surfskate costs about 1,000 to 3,000 yuan, and many clubs rent boards for a few dozen yuan a session, so most young people can afford to try it.**
 
-### Discussion  `discussion` 得分 0%  （未做）
+### Discussion  `discussion` 得分 0%
 
 > Share and compare your questions and answers. What questions are not answered in the report?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -759,12 +759,12 @@
 > Besides surfskating and frisbee, some traditional exercise activities such as taijiquan , baduanjin , and jianzi are also gaining popularity among young Chinese. Which of these interests you most? Why?
 1. (题干见原文) → **（无标准答案）**
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > Have you ever observed people practicing taijiquan ? What were your impressions?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > Why has this traditional aerobic exercise remained popular through the generations?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -811,12 +811,12 @@
 ### Exercise 2  `oral-personal-state` 得分 0%
 1. Reflect on your understanding of taijiquan, and try to give a short speech to introduce it to the foreign students at your college. You should explain its features as well as its international influence. → ****
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > Look at the foods shown in the pictures A-F. Which do you often eat? Which do you rarely eat? A B C D E F
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > Which of the foods are high in fat and which are high in sugar? A B C D E F
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -841,12 +841,12 @@
 4. What do the brothers find out in the end? → **D**
    - 选项：A. Fat is the problem. | B. Sugar is the problem. | C. Doughnuts are the problem. | D. The fat-sugar mix is the problem.
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > How has the program changed the way you feel about food? How might you improve the way you eat?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > Chinese culture is rich in wisdom regarding healthy eating. Can you give some examples?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -896,12 +896,12 @@
 9. (题干见原文) → **far too many**
 10. (题干见原文) → **cake**
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > What do you usually do to keep fit?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > Do you do anything that isn't very healthy? What can you do to improve your lifestyle?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -1427,12 +1427,12 @@
 > The Grand Canal is an ancient engineering miracle and part of it is still in use today. Can you think of any other projects built in ancient China that still have practical use today?
 1. (题干见原文) → **（无标准答案）**
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > What do you know about China's railways and highways?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > How does transportation contribute to the advancement of a region, and what benefits has it brought to people's lives?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -1467,12 +1467,12 @@
 ### Exercise 2  `oral-personal-state` 得分 0%
 1. Please introduce a recent infrastructure miracle China has made in its western regions, including the railway or airport construction. You should explain how the construction has benefited the lives of local people and regional development. → ****
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > Have you ever traveled by plane? If yes, how did you like the experience? If no, would you like to travel by plane? Why or why not?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > What do you know about the invention of the plane? (Who? Where? When?)
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -1503,12 +1503,12 @@
 4. (题干见原文) → **those airplanes**
 5. (题干见原文) → **move around the globe**
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > What have you learned from the Wright brothers' story?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > Can you share some other stories of great inventions? What can you learn from them?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
@@ -1573,17 +1573,17 @@
 5. (题干见原文) → **A**
    - 选项：A. T | B. F
 
-### Discussion 1  `discussion` 得分 0%  （未做）
+### Discussion 1  `discussion` 得分 0%
 
 > When you were in high school, how did you get to school?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 2  `discussion` 得分 0%  （未做）
+### Discussion 2  `discussion` 得分 0%
 
 > What did you do on your journey to and from school?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**
 
-### Discussion 3  `discussion` 得分 0%  （未做）
+### Discussion 3  `discussion` 得分 0%
 
 > What did you like or dislike about it?
 1. (题干见原文) → **It is a great topic. I really enjoy the video and have learned a lot from it.**

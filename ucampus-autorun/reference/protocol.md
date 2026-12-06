@@ -172,7 +172,40 @@ analysis: {"children":[{"analysis":"<p>参考范文</p>"}],"analysis":""}
 - Content-Type：json / json;charset / form-urlencoded；Origin / Referer 有无
 
 播放器 bundle（`common-*.js`）确认这就是它调用的接口，说明拦截发生在网关/鉴权层（很可能要求门户下发的真实 annotator token 或移动端会话）。
-结论：视频 / 文本 / 自评这三类「看过就算」的组，脚本只能提交、不能把平台进度翻成已完成，需要在播放器里点一次。
+结论：脚本不能直接把视频 / 文本 / 自评这几类组翻成已完成，**视频组改走浏览器**（见 6.2），文本与自评仍然要在播放器里点一次。
+
+## 6.2 视频组：在播放器里 N 倍速看完（`scripts/uc_video.mjs`）
+
+播放器地址：`https://ucontent.unipus.cn/_explorationpc_default/pc.html?cid=<classId>&appid=116#/<instanceId>/courseware/<unit>/<node>/<gid>`
+（`classId` 取课程列表里的 `course.classId`，`appid` 固定 116）。
+
+流程：
+
+1. 起 / 复用带调试端口的 Edge/Chrome（profile `<home>/browser-profile`，端口 9333）。
+2. `Page.addScriptToEvaluateOnNewDocument` 注入：每 400ms 把页面里所有 `video` / `audio` 设成目标倍速、静音、`play()`。
+3. **先 `Page.navigate` 到 `about:blank` 再进目标组** —— 只改 hash 播放器不会重新加载，会停在上一个组。
+4. 播放器第一次打开会跳 `https://sso.unipus.cn/sso/login?service=…cas-auth…`：
+   - 表单是 `input[name=username]` / `input[name=password]` + 可见的 checkbox（协议）+ `button.btn-login`，**密码登录无验证码**，可以自动填；
+   - 登录后 CAS 会话写进浏览器 profile，之后不用再登。
+5. 轮询 `GET /course/api/v2/course_progress/<cid>/<unitId>/<openId>/default/` 直到该组 `state.pass === 1`（播放器自己会在播完时调 `saveGroupProgress`）。
+6. 播完 30s 还没标记就记「播完但平台还没标记」，继续下一组。
+
+实测：`Course preview`（4 分 55 秒）2 倍速播完后 `pass` 变 1，接口侧无需任何改动。
+
+## 6.3 「必修 / 选修」决定平台翻不翻 pass
+
+`course_progress` 的每个 leaf 带 `strategies.required`：
+
+| required | 表现 |
+|---|---|
+| `true`（必修） | 视频播完 / 文本打开一次 / 讨论区发表后，平台会把 `state.pass` 翻成 1 |
+| `false`（选修） | 怎么操作都不翻 `pass`（讨论区短评能发出去，但进度不变），也不计入课程进度 |
+
+课程进度看的是必修点数：资源列表里的 `finishPointNum / totalPointNum`（视听说教程1 是 146）。
+实测本账号：288 组里必修 146 组全部完成后进度 146/146，剩下 36 组未完成的都是选修（31 讨论区 + 3 文本 + 2 自评）。
+
+播放器里的讨论区元素（实测）：回复框 `textarea.dis-dis-content`（占位符「请输入你的观点…」），
+发表按钮是文本为「发表」的 `div.btn`，发表后可能弹确认框 `.ant-modal-confirm-btns`（「确 定」）。
 
 ## 7. 限流
 
