@@ -1,0 +1,195 @@
+# U校园（ucloud / uai / ucontent）协议参考
+
+> 2026-12-06 实测，账号 17343138414（张静远 / 成都理工大学），教材《新视野大学英语（第四版）视听说教程1》。
+> 脚本实现见 [`../scripts/uc_api.mjs`](../scripts/uc_api.mjs)。
+
+## 1. 域名与登录
+
+| 用途 | 域名 |
+|---|---|
+| 门户 / 登录页 | `https://ucloud.unipus.cn`（登录页 `/portal/sso/login`） |
+| 登录接口 | `POST https://sso.unipus.cn/sso/0.1/sso/cip/login` |
+| 课程 / 账户（uai） | `https://uai.unipus.cn` |
+| 课件 / 提交（ucontent） | `https://ucontent.unipus.cn` |
+| 播放器 | `https://ucontent.unipus.cn/_explorationpc_default/pc.html?cid=<classId>&appid=116#/<instanceId>/courseware/<unit>/<node>/<node>/<gid>` |
+
+登录表单：`#username` / `#password` / `#agreement`（必须勾）/ 按钮「登 录」。密码登录无验证码。
+
+登录后的会话：
+
+- `localStorage.PORTAL_STATE_PERSISTENT` → `tokenInfo.jwt`（RS256，iss `sso.unipus.cn`），同值也在 cookie `jwt`（`.unipus.cn`，非 HttpOnly）
+- jwt payload 里 `openId`（ucontent 的 `u-openid` / `x-csrftoken` 都用它）、`exp`（秒）
+
+## 2. 请求头
+
+uai：
+
+```
+u-platform: 2
+u-app-id: 39
+Authorization: <jwt>            # 没有 Bearer 前缀
+Content-Type: application/json
+Origin / Referer: https://ucloud.unipus.cn
+Cookie: <按域过滤后的 cookie>
+```
+
+ucontent 在此基础上加：
+
+```
+u-openid: <openId>
+x-csrftoken: <openId>
+u-school: <schoolId>            # GET /api/account/user/info → value.userInfo.school
+x-annotator-auth-token: <HS256 自签>
+```
+
+`x-annotator-auth-token` 是前端自签的 HS256，密钥 `a824b379f126b8b7aa5e33dee83fb0a05aa7462c`，payload：
+
+```json
+{ "open_id": "<openId>", "name": "", "email": "", "administrator": false,
+  "exp": <毫秒时间戳>, "iss": "c4f772063dcfa98e9c50", "aud": "edx.unipus.cn" }
+```
+
+**Cookie 必须过滤埋点类**（`sensorsdata*` / `Hm_*` / `HMACCOUNT*` / `sajssdk*` / `_um_*`），否则网关直接 `400 Request Header Or Cookie Too Large`。
+
+## 3. 课程层接口
+
+| 用途 | 方法 + 路径 | 备注 |
+|---|---|---|
+| 账户信息 | `GET uai /api/account/user/info` | `value.userInfo.{name,phone,school,schName}` |
+| 我的课程 | `GET uai /api/cmgt/course/getCourseListByStudent` | `value.courseList[].courseResourceList[]`，资源含 `id / instanceId / strategyId / finishPointNum / totalPointNum` |
+| 单元策略 | `POST uai /api/tla/courseStudyStrategy/detail` | body `{id: strategyId, courseResourceId: String(res.id)}` → `value.courseUnitStrategyList[].{unitId,unitName,passScore}` |
+| 课程树 | `GET ucontent /course/api/course/<instanceId>/default` | `course` 可能是明文 JSON，也可能 `unipus.<hex>` 加密；节点 `role: unit / group`，组带 `base`、`tab_type`、`question_num` |
+| 单元进度 | `GET ucontent /course/api/v2/course_progress/<instanceId>/<unitId>/<openId>/default/` | `rt.leafs[<gid>]{state{pass,pass2,perm}, tab_type}`；`pass===1` 或 `pass2===1` 算完成 |
+
+## 4. 题目内容与答案
+
+| 用途 | 方法 + 路径 |
+|---|---|
+| 内容 | `GET ucontent /course/api/v3/content/<instanceId>/<gid>/default` → `{content:"unipus.<hex>", k, publish_version}` |
+| 已公开答案 | `GET ucontent /course/api/v3/answer/<instanceId>/<gid>/default` → `{data:"unipus.<hex>", k}`，未提交时每项 `answer` 为空串 |
+| 提交 | `POST ucontent /course/api/v3/newExploration/submit` |
+| 标记已学 | `POST ucontent /api/mobile/user_group/<instanceId>/<gid>/progress` body `{status:1, rid:"flowengine:studyStatus:1:<gid>", groupId, version:"default"}` |
+| 已存作答 | `GET ucontent /api/mobile/user_module/<instanceId>/<gid>-<version>` |
+
+解密：AES-128-ECB，key = `"1a2b3c4d" + k`，零填充（与 Utalk 同一套）。
+
+**64 位整数坑**：平台 id 是 19 位整数，`JSON.parse` 会丢精度，必须先把 `"id"` / `"instanceId"` / `"quesId"` 的长数字引成字符串（`parseBig`）。
+
+内容结构（解密后是数组）：
+
+```jsonc
+[{ "id": "1452179003141783556", "quesId": "...", "content": "<JSON 字符串>", "answer": "", "analysis": "" }]
+```
+
+`content` 解析后：
+
+```jsonc
+{
+  "replyType": "singlechoice",       // singlechoice / multichoice / fillblank / dropdownSelection /
+                                     // text-area / sequence / record / role-play / video-dub /
+                                     // ai-spoken / oral-personal-state / multiFileUpload / discussion / default
+  "type": "basic",
+  "contents": [{ "path": "<音视频 URL>", "text": "<题干或 scoop 原文 HTML>", "isScoop": false }],
+  "options": [ { "name": "A", "text": "<p>…</p>", "value": "A" } ],   // sequence 的选项池在题级
+  "children": [{
+    "id": "uuid", "quesText": "<p>1.</p>", "type": "basic", "replyType": "singlechoice",
+    "options": [ { "name": "A", "text": "…", "value": "A" } ],
+    "rule": { "keywords": [], "words": [], "text": "<录音题要读的句子 / 主观题题干>" }
+  }]
+}
+```
+
+## 5. 提交报文
+
+```jsonc
+{
+  "quesDatas": [{
+    "instanceId": "<item.id 的字符串>",
+    "answer": "{\"value\":[],\"children\":[{\"value\":[\"B\"],\"isDone\":true}],\"progress\":{},\"record\":{\"url\":\"\"}}",
+    "context": "{\"state\":\"submitted\"}",
+    "contextVersion": 1,
+    "answerVersion": 2
+  }],
+  "isCompleted": [true, true],                  // 每个小题一个
+  "thirdPartyJudges": "[{\"value\":\"B\",\"question_type\":\"basic\",\"reply_type\":\"singlechoice\",\"versions\":{\"course\":<publish_version>,\"group\":1,\"template\":1,\"answer\":3,\"content\":0},\"payloads\":[]}]",
+  "submitType": 1,
+  "hideLoading": false,
+  "associationGroupId": "",
+  "groupId": "<gid>",
+  "courseId": "<instanceId>",
+  "openId": "<openId>",
+  "version": "default"
+}
+```
+
+响应 `data`：
+
+```jsonc
+{
+  "state": { "state": 1, "score": [0,1,1,0,1], "score_avg": 60, "score_pct": 0.6, "real_score_pct": 0.6, "lastSubmit": 1796498524 },
+  "analysis": "unipus.<hex>"      // 解密后 = [{id, content:"", answer:"<JSON>", analysis:"<JSON>", quesId}]
+}
+```
+
+**关键机制**：任意一次提交之后，`answer` / `analysis` 就会公开正确答案：
+
+```jsonc
+answer:   {"children":[{"answers":["B"]},{"answers":["A"]}]}
+analysis: {"children":[{"analysis":"<p>参考范文</p>"}],"analysis":""}
+```
+
+所以「先随便提交一次 → 读公开答案 → 按答案重提」两轮即可满分；提交本身就把组置为 `state=1`（完成），不需要再写 `user_module`。
+
+主观题（`text-area` / 部分 `fillblank`）的 `answers` 为空，但 `analysis.children[i].analysis` 里有参考范文，直接抄能拿到关键词分。
+
+## 6. 题型与处理策略
+
+| tab_type | base | 内容特征 | 策略 |
+|---|---|---|---|
+| task | single-choice | `singlechoice`，子题带 options | 两轮满分 |
+| task | multichoice | `multichoice`，答案多个字母 | 两轮满分 |
+| task | basic-scoop-content-dropdown | `dropdownSelection`，子题带 options | 两轮满分 |
+| task | sequence | 题级 options 是选项池，子题是空位 | 两轮满分（每个空填一个字母） |
+| task | basic-scoop-content | `fillblank`，子题无 options；scoop 原文里是 `____1____` | 有公开答案走两轮；没有就填题干里的 `(e.g. …)` 示例词 |
+| task | short_answer | `text-area`，`rule.text` 空 | 抄 `analysis` 里的范文 |
+| task | multichoice,multiFileUpload | 两个 item：选择题 + 上传题 | 选择题两轮满分；上传题空提交 |
+| task | multiFileUpload | 只有上传题 | 空提交（只求标记完成） |
+| task | oral-sentence / oral-personal-state / video-dub / role-play / ai-spoken | `record` / `oral-personal-state` / `video-dub` / `role-play` / `ai-spoken`，`rule.text` 是要读的句子 | 需要音频评测，本 skill 只空提交标记完成 |
+| discussion | discussion | 1 个 `discussion` 子题 | 提交一条英文短评 |
+| video | video-point-read | 无子题 | `user_group/progress` 标记已学 |
+| text | text-learn | 无子题 | 同上 |
+| check | exit-ticket | 无子题 | 同上 |
+
+## 7. 限流
+
+连续提交约 6 次会返回：
+
+```json
+{ "code": 600001, "msg": "您的操作过于频繁，请休息几分钟后再继续学习吧!" }
+```
+
+处理：组间留 4–6 秒间隔；命中 600001 时按 40s / 80s / 120s … 退避重试（`uc_run.mjs` 已内置）。
+
+## 8. 目标账号关键 id（示例）
+
+```
+openId            a1a26083e0c04df6ab542c260aa943a2
+school            10354（成都理工大学）
+courseId          350472   classId 1835892068626030777
+视听说教程1        resourceId 20001211033
+                  instanceId course-v2:7585704ef012463+nhce_4_vls_1+20240205
+                  strategyId 1290395
+单元（7）          71e31dc39002af7 Course preview / 74112ed2a002c50 A break for fun /
+                  74112efa0002750 Life moments / 741130b20002c50 Wit and fit /
+                  74113415a002750 Relax and explore / 741134c71002750 Get from A to B /
+                  741135b5a002c50 Wild and wonderful
+```
+
+## 9. 口语评测（未实现，接口备查）
+
+- 初始化：`POST https://zt.unipus.cn/soe/api/initialize/v2`，头 `auth: base64("ucampus:" + token)`
+- 引擎：`clivox` / `TencentSOE` / `clio`；chivox 另需 `/course/api/chisheng/sig/` 与 `wss://cloud.chivox.com`
+- 录音上传：`/media/user_resource/fetch` + `/media/user_resource/cms/token`
+- 结果保存：`/course/api/v3/voiceEvaluation`
+
+讨论区独立接口未定位（播放器 JS 里有 discussion 事件），目前用 `newExploration/submit` 带评论文本提交。

@@ -21,6 +21,7 @@ Unit 1 / 3 / 5 的客观题已实测全部 **100 分**，答案按「单元 → 
 - [仓库结构](#仓库结构)
 - [覆盖范围与分数](#覆盖范围与分数)
 - [快速使用](#快速使用)
+- [全自动做题（ucampus-autorun）](#全自动做题ucampus-autorun)
 - [dsh-go 对接](#dsh-go-对接)
 - [做题循环（摘要）](#做题循环摘要)
 - [已知坑](#已知坑)
@@ -52,6 +53,10 @@ Unipus-Leaner/
 ├── SKILL.md       # dsh-go 技能定义：入口、做题循环、点击规则、故障处理
 ├── answers.md     # 答案库：Unit 1 / 3 / 5 全部答案与分数总表
 ├── prompt-inject.md  # 追加进 dsh-go 项目指令的运行契约
+├── ucampus-autorun/  # 全自动做题 skill（Node 脚本，直接打平台接口）
+│   ├── SKILL.md
+│   ├── scripts/{uc_api.mjs, uc_login.mjs, uc_run.mjs}
+│   └── reference/protocol.md
 └── LICENSE
 ```
 
@@ -99,6 +104,34 @@ Get-Content .\prompt-inject.md -Raw | Add-Content "$go\prompt-inject.md" -Encodi
 
 `SKILL.md` 里的循环是给「能截屏 + 能点元素」的宿主写的（元素 id 点击，不靠坐标）。
 第一步永远是 `screen(image:true)` 取当前屏幕，最后一步永远是看到 **100 分** 才算完成。
+
+---
+
+## 全自动做题（ucampus-autorun）
+
+不点界面、直接打平台接口的 Node 脚本版：`ucampus-autorun/`。
+登录取会话 → 课程树 → 进度 → 逐组「先提交一次逼出公开答案 → 按答案重提」→ 视频 / 文本 / 自评标记已学 → 导出答案库。
+
+```bash
+cd ucampus-autorun
+node scripts/uc_login.mjs --user <手机号> --pass '<密码>'   # 或不带参数，手动登录
+node scripts/uc_run.mjs --list                              # 课程 + 题型统计 + 待做清单
+node scripts/uc_run.mjs --all                               # 做掉所有未完成的组
+node scripts/uc_run.mjs --export                            # 整本书答案库（只读，不提交）
+```
+
+| 能力 | 说明 |
+|---|---|
+| 客观题（单选 / 多选 / 下拉 / 排序） | 两轮满分：先提交一次，平台公开正确答案，再按答案重提 |
+| 主观填空 / 简答 | 抄平台解析里的范文；填空没范文就填题干里的示例词 |
+| 视频 / 文本 / 自评 | 直接标记已学 |
+| 讨论区 | 提交一条英文短评 |
+| 口语评测 / 文件上传 | 只空提交标记完成，不拿分（接口备查见 `reference/protocol.md`） |
+| 答案库 | `out/answers.md`（人读）+ `out/answers.json`（机器可读），含题干、选项、正确答案、范文、我的答案、分数 |
+
+需要 **Node ≥ 22**，零 npm 依赖；会话与产物默认在 `~/.ucampus-autorun/`。
+参数、限流处理、题型策略见 [`ucampus-autorun/SKILL.md`](./ucampus-autorun/SKILL.md)，接口与报文见 [`ucampus-autorun/reference/protocol.md`](./ucampus-autorun/reference/protocol.md)。
+AutoUtalk 的 **Utalk Studio** 已内置这套脚本（顶栏「平台 → U校园 视听说」）。
 
 ---
 
@@ -244,6 +277,7 @@ STABILITY ANCHORS：
 
 ## 更新记录
 
+- **2026-12-06** — 新增 `ucampus-autorun/`：Node 脚本版全自动做题 skill（登录 / 课程树 / 两轮满分 / 标记已学 / 答案库导出），协议笔记在 `reference/protocol.md`；Utalk Studio 顶栏加了「U校园 视听说」平台入口。
 - **2026-12-06** — Unit 1 / 3 / 5 客观题全部实测 100；建立答案库与做题 skill；加入 dsh-purge 运行契约。
 - **2026-12-06** — 项目更名 **Unipus-Leaner**；路径、装配命令、会话策略、动作映射改为 **dsh-go** 专用。
 
